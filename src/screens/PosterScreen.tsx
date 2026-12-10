@@ -1,4 +1,4 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { ICONS } from '../components/icons';
 import * as MediaLibrary from 'expo-media-library';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, BackHandler, Linking, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -129,7 +129,7 @@ export function PosterScreen() {
         <View style={styles.section}>
           {laterIds.length === 0 ? (
             <View style={styles.allClear}>
-              <MaterialCommunityIcons name="check-circle" size={22} color={c.zones.living.ink} />
+              <ICONS.checkCircle size={22} color={c.zones.living.ink} weight="fill" />
               <Display size={17}>빠뜨린 짐 없어요</Display>
             </View>
           ) : (
@@ -202,7 +202,7 @@ export function PosterScreen() {
 
           <View style={styles.sheetFoot}>
             <View style={styles.sheetFootLine}>
-              <MaterialCommunityIcons name="car-back" size={20} color={c.ink} />
+              <ICONS.car size={20} color={c.ink} weight="bold" />
               <Sans size={15} weight="700">{signOff}</Sans>
             </View>
             <Sans size={12} weight="600" color={c.muted} style={styles.num}>캠짐 · {fmtDate(trip.date)}</Sans>
@@ -292,7 +292,7 @@ function Cell({ item, result }: { item: Item; result: Result | 'auto' }) {
           ? { backgroundColor: z.fill, borderColor: z.edge }
           : { backgroundColor: c.card, borderColor: pending ? z.ink : c.control, borderStyle: pending ? 'dashed' : 'solid' },
       ]}>
-      <ItemMark item={item} size="cell" color={packed ? z.onFill : pending ? z.ink : c.muted} />
+      <ItemMark item={item} size="cell" dim={!packed && !pending} />
       <Sans size={12} weight={packed ? '700' : '500'} color={packed ? z.onFill : pending ? c.ink : c.muted} numberOfLines={2}
         lineBreakStrategyIOS="hangul-word"
         style={[styles.cellText, !packed && !pending && styles.struck]}>

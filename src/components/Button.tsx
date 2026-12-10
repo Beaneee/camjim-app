@@ -1,7 +1,6 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import React from 'react';
 import { Platform, Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
-import type { IconName } from '../data/items';
+import { ICONS, type IconName } from './icons';
 import { minTouch, radius, space, useTheme } from '../theme';
 import { Sans } from './Typo';
 
@@ -23,6 +22,7 @@ export function Button({ title, variant = 'outline', size = 'md', icon, style, d
   const { c, isDark } = useTheme();
   const fg =
     variant === 'primary' ? c.onPrimary : variant === 'tonal' ? c.onTonal : variant === 'text' ? c.primary : c.ink;
+  const Icon = icon ? ICONS[icon] : null;
   const bg = variant === 'primary' ? c.primary : variant === 'tonal' ? c.tonal : 'transparent';
   const height = size === 'lg' ? 56 : Math.max(minTouch, 48);
   return (
@@ -44,7 +44,7 @@ export function Button({ title, variant = 'outline', size = 'md', icon, style, d
         disabled && styles.disabled,
         style,
       ]}>
-      {icon ? <MaterialCommunityIcons name={icon} size={size === 'lg' ? 22 : 20} color={fg} /> : null}
+      {Icon ? <Icon size={size === 'lg' ? 22 : 20} color={fg} weight="bold" /> : null}
       <Sans size={size === 'lg' ? 17 : 15} weight={variant === 'text' ? '600' : '700'} color={fg}>
         {title}
       </Sans>

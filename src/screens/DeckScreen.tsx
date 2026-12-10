@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { ICONS } from '../components/icons';
 import { AccessibilityInfo, Alert, BackHandler, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
@@ -255,7 +255,7 @@ export function DeckScreen() {
               accessibilityHint="지금까지 답한 건 저장돼요"
               hitSlop={8}
               style={({ pressed }) => [styles.close, pressed && { opacity: 0.6 }]}>
-              <MaterialCommunityIcons name="close" size={24} color={c.onBand} />
+              <ICONS.x size={24} color={c.onBand} weight="bold" />
             </Pressable>
           ) : null}
         </View>
@@ -311,10 +311,10 @@ export function DeckScreen() {
 
             <Animated.View exiting={FadeOut.duration(d(200))} style={styles.actions}>
               <View style={styles.secondaryRow}>
-                <Button title="나중에" icon="clock-outline" style={styles.flex} onPress={() => act('later')} />
-                <Button title="필요 없어" icon="close" style={styles.flex} onPress={() => act('no')} />
+                <Button title="나중에" icon="clock" style={styles.flex} onPress={() => act('later')} />
+                <Button title="필요 없어" icon="x" style={styles.flex} onPress={() => act('no')} />
               </View>
-              <Button title="챙겼다!" icon="check-bold" variant="primary" size="lg" onPress={() => act('yes')} />
+              <Button title="챙겼다!" icon="check" variant="primary" size="lg" onPress={() => act('yes')} />
               <Button title="이전으로" icon="undo" variant="text" disabled={!canUndo} onPress={undo} />
             </Animated.View>
 

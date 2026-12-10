@@ -38,6 +38,9 @@
           "isAccessMediaLocationEnabled": false
         }
       ]
-    ]
+    ],
+    "experiments": {
+      "tsconfigPaths": false
+    }
   }
 }

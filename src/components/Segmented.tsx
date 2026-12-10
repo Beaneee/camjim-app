@@ -1,4 +1,4 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { ICONS } from './icons';
 import React from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { minTouch, radius, useTheme } from '../theme';
@@ -70,7 +70,7 @@ function MaterialSegmented<K extends string>({ label, options, value, onChange }
               idx > 0 && { borderLeftWidth: 1, borderLeftColor: c.control },
               on && { backgroundColor: c.tonal },
             ]}>
-            {on ? <MaterialCommunityIcons name="check" size={18} color={c.onTonal} /> : null}
+            {on ? <ICONS.check size={18} color={c.onTonal} weight="bold" /> : null}
             <Sans size={14} weight="600" color={on ? c.onTonal : c.ink}>
               {options[k]}
             </Sans>

@@ -1,4 +1,5 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { SvgXml } from 'react-native-svg';
+import { ITEM_ART } from '../data/itemArt';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { Importance, Item } from '../data/items';
@@ -38,10 +39,23 @@ export function PostMarker({ item, importance = 'normal', size = 'md' }: { item:
   );
 }
 
-/** 짐 표식. 카드·목록·포스터 칸의 세 가지 고정 크기로만 쓴다. */
-export function ItemMark({ item, size, color }: { item: Item; size: keyof typeof markSize; color?: string }) {
-  const { c } = useTheme();
-  return <MaterialCommunityIcons name={item.icon} size={markSize[size]} color={color ?? c.zones[item.zone].ink} />;
+/**
+ * 짐 그림. 카드에는 손그림 버전, 목록·포스터 칸처럼 작은 자리에는 원본 컬러 버전을 쓴다.
+ * dim: 빠졌거나 필요 없다고 한 짐은 흐리게.
+ */
+export function ItemMark({ item, size, dim = false }: { item: Item; size: keyof typeof markSize; dim?: boolean }) {
+  const art = ITEM_ART[item.id];
+  if (!art) return null;
+  const px = markSize[size];
+  return (
+    <SvgXml
+      xml={size === 'card' ? art.sketch : art.flat}
+      width={px}
+      height={px}
+      opacity={dim ? 0.4 : 1}
+      accessible={false}
+    />
+  );
 }
 
 const styles = StyleSheet.create({

@@ -144,7 +144,7 @@ export function SetupScreen() {
                     <View
                       key={id}
                       style={[styles.row, idx > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.control }]}>
-                      <ItemMark item={it} size="row" color={added ? undefined : c.muted} />
+                      <ItemMark item={it} size="row" dim={!added} />
                       <View style={styles.rowText}>
                         <Sans size={15} weight="600" color={added ? c.ink : c.inkSoft}>{itemName(it)}</Sans>
                         <Sans size={12} weight="500" color={c.muted}>{added ? '다시 넣었어요' : wouldSkip[id]}</Sans>
