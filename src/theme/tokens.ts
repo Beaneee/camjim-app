@@ -1,8 +1,8 @@
 import type { TextStyle } from 'react-native';
 
 /**
- * 캠핑장 안내판 팔레트.
- * 남청 안내판 띠가 뼈대, 바탕은 차분한 중립색, 다섯 구역 색이 분류·진행·도장을 맡는다.
+ * 캠핑 팔레트.
+ * 소나무 숲 띠가 뼈대, 바탕은 텐트 캔버스색, 다섯 구역 색이 분류·진행·도장을 맡는다.
  * 모든 글자 쌍은 4.5:1, 컨트롤 경계는 3:1 이상으로 맞췄다.
  */
 export type ZoneId = 'home' | 'kitchen' | 'fire' | 'power' | 'living';
@@ -40,64 +40,65 @@ export type Palette = {
 };
 
 export const light: Palette = {
-  band: '#0E3B43',
+  // 캠핑 팔레트: 소나무 숲 띠, 텐트 캔버스 바탕, 흙빛 구역 색
+  band: '#1F3B2D',
   onBand: '#FFFFFF',
-  bandSoft: '#B9D3D6',
-  ground: '#F3F5F4',
-  card: '#FFFFFF',
-  ink: '#152221',
-  inkSoft: '#3E4D4B',
-  muted: '#5C6A68',
-  control: '#7C8A87',
-  track: '#E3E8E6',
-  primary: '#0E3B43',
+  bandSoft: '#C9D8C6',
+  ground: '#EFECE2',
+  card: '#FFFDF8',
+  ink: '#1E2A22',
+  inkSoft: '#45503F',
+  muted: '#5F675A',
+  control: '#7D8474',
+  track: '#E6E2D5',
+  primary: '#1F3B2D',
   onPrimary: '#FFFFFF',
-  tonal: '#DCE9EA',
-  onTonal: '#0E3B43',
-  laterInk: '#0E3B43',
-  noInk: '#5C6A68',
-  trunkIn: '#1E2B2C',
-  body: '#FFFFFF',
-  bodyStroke: '#152221',
+  tonal: '#DCE5D3',
+  onTonal: '#1F3B2D',
+  laterInk: '#1F3B2D',
+  noInk: '#5F675A',
+  trunkIn: '#141210',
+  body: '#FFFDF8',
+  bodyStroke: '#1E2A22',
   taillight: '#D7263D',
-  shadow: '#0E1F20',
+  shadow: '#1A2418',
   zones: {
-    home: { fill: '#C2410C', onFill: '#FFFFFF', ink: '#B23A0A', edge: '#C2410C' },
-    kitchen: { fill: '#F2B705', onFill: '#152221', ink: '#8A5F00', edge: '#8A5F00' },
-    fire: { fill: '#C8102E', onFill: '#FFFFFF', ink: '#B30E29', edge: '#C8102E' },
-    power: { fill: '#1F5FD1', onFill: '#FFFFFF', ink: '#1A54BC', edge: '#1F5FD1' },
-    living: { fill: '#0F7B5F', onFill: '#FFFFFF', ink: '#0D6E55', edge: '#0F7B5F' },
+    home: { fill: '#8A6339', onFill: '#FFFFFF', ink: '#7A5630', edge: '#8A6339' },      // 나무·텐트 기둥
+    kitchen: { fill: '#E0A526', onFill: '#1E2A22', ink: '#7A5806', edge: '#7A5806' },   // 머스터드 랜턴빛
+    fire: { fill: '#B5402F', onFill: '#FFFFFF', ink: '#A63A2A', edge: '#B5402F' },      // 모닥불 잉걸
+    power: { fill: '#2F6B8C', onFill: '#FFFFFF', ink: '#2A6080', edge: '#2F6B8C' },     // 호수
+    living: { fill: '#4C7838', onFill: '#FFFFFF', ink: '#416831', edge: '#4C7838' },    // 이끼·풀
   },
 };
 
 export const dark: Palette = {
-  band: '#15444D',
+  band: '#2A4B39',
   onBand: '#FFFFFF',
-  bandSoft: '#CFE5E7',
-  ground: '#0E1514',
-  card: '#18211F',
-  ink: '#E7EEEC',
-  inkSoft: '#B8C4C1',
-  muted: '#93A19E',
-  control: '#73827F',
-  track: '#222D2B',
-  primary: '#A9CED2',
-  onPrimary: '#0B1F22',
-  tonal: '#21393C',
-  onTonal: '#CFE5E7',
-  laterInk: '#A9CED2',
-  noInk: '#93A19E',
-  trunkIn: '#0A1010',
-  body: '#2A3533',
-  bodyStroke: '#93A19E',
+  bandSoft: '#D3E2CD',
+  ground: '#121612',
+  card: '#1B201B',
+  ink: '#ECEDE4',
+  inkSoft: '#C2C6B8',
+  muted: '#9AA092',
+  control: '#7A8172',
+  track: '#272D26',
+  primary: '#B9D3A6',
+  onPrimary: '#142019',
+  tonal: '#283A2C',
+  onTonal: '#D3E2C8',
+  laterInk: '#B9D3A6',
+  noInk: '#9AA092',
+  trunkIn: '#0B0D0A',
+  body: '#2C322B',
+  bodyStroke: '#9AA092',
   taillight: '#FF5A6A',
   shadow: '#000000',
   zones: {
-    home: { fill: '#E05A1F', onFill: '#0E1514', ink: '#FF9461', edge: '#E05A1F' },
-    kitchen: { fill: '#F2B705', onFill: '#152221', ink: '#F5C842', edge: '#F2B705' },
-    fire: { fill: '#E0283F', onFill: '#FFFFFF', ink: '#FF7A85', edge: '#E0283F' },
-    power: { fill: '#2F6BD8', onFill: '#FFFFFF', ink: '#8DB4FF', edge: '#2F6BD8' },
-    living: { fill: '#14A07A', onFill: '#0E1514', ink: '#4FD6AE', edge: '#14A07A' },
+    home: { fill: '#B08654', onFill: '#121612', ink: '#D6AE7C', edge: '#B08654' },
+    kitchen: { fill: '#E8B23A', onFill: '#1E2A22', ink: '#F0C45A', edge: '#E8B23A' },
+    fire: { fill: '#E25B49', onFill: '#121612', ink: '#FF8A7A', edge: '#E25B49' },
+    power: { fill: '#3C8CB3', onFill: '#121612', ink: '#8CC6E6', edge: '#3C8CB3' },
+    living: { fill: '#6C9E52', onFill: '#121612', ink: '#9CCB82', edge: '#6C9E52' },
   },
 };
 
