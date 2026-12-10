@@ -29,6 +29,26 @@ export function Card({ item, season, importance, say, stamp = 'yes', style, stam
   const note =
     importance === 'must' ? `${SEASONS[season]} 필수` : importance === 'skippedLast' ? '지난번엔 뺐어요' : null;
 
+  // 뒤에 쌓인 카드는 진짜 내용 대신 같은 자리에 스켈레톤을 그린다 (불투명).
+  // 반투명으로 그리면 뒤 카드의 글자가 앞 카드를 통해 비쳐 보인다.
+  if (dim) {
+    const bone = { backgroundColor: c.track };
+    return (
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.card, { backgroundColor: c.card }, dim === 'next' ? styles.next : styles.next2]}>
+        <View style={[styles.skMarker, bone]} />
+        <View style={[styles.skQuestion, bone]} />
+        <View style={styles.pic}>
+          <View style={[styles.skPic, bone]} />
+        </View>
+        <View style={[styles.skSay, bone]} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: c.shadow, opacity: dim === 'next' ? 0.03 : 0.07 }]} />
+      </View>
+    );
+  }
+
   return (
     <Animated.View
       accessibilityElementsHidden={!!dim}
@@ -92,12 +112,17 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     shadowOpacity: 0.1, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 5,
   },
-  next: { transform: [{ translateY: 16 }, { scale: 0.95 }], opacity: 0.75, shadowOpacity: 0, elevation: 0 },
-  next2: { transform: [{ translateY: 30 }, { scale: 0.9 }], opacity: 0.4, shadowOpacity: 0, elevation: 0 },
+  next: { transform: [{ translateY: 16 }, { scale: 0.95 }], shadowOpacity: 0, elevation: 0 },
+  next2: { transform: [{ translateY: 30 }, { scale: 0.9 }], shadowOpacity: 0, elevation: 0 },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   headText: { gap: 0 },
   q: { gap: 2 },
   pic: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 96 },
+  // 스켈레톤: 진짜 카드의 말뚝 번호·질문·그림·한마디 자리와 크기를 맞춘다
+  skMarker: { width: 76, height: 46, borderRadius: 8 },
+  skQuestion: { width: '58%', height: 30, borderRadius: 8, marginTop: 4 },
+  skPic: { width: 120, height: 120, borderRadius: 24 },
+  skSay: { width: '40%', height: 14, borderRadius: 7, alignSelf: 'center', marginBottom: 5 },
   sayWrap: { minHeight: 24, alignItems: 'center' },
   say: { textAlign: 'center' },
   stamp: {

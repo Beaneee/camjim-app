@@ -115,7 +115,7 @@ export function DeckScreen() {
     setSay('');
     if (mode === 'rise') {
       tx.value = 0; rot.value = 0;
-      ty.value = reduced ? 0 : 16; scale.value = reduced ? 1 : 0.95; opacity.value = reduced ? 1 : 0.75;
+      ty.value = reduced ? 0 : 16; scale.value = reduced ? 1 : 0.95; opacity.value = 1; // 불투명한 채로 올라온다
       ty.value = withTiming(0, { duration: d(280), easing: OUT });
       scale.value = withTiming(1, { duration: d(280), easing: OUT });
       opacity.value = withTiming(1, { duration: d(280), easing: OUT });
