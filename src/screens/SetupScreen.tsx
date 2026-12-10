@@ -15,7 +15,6 @@ import {
   SEASONS,
   ZONES,
   type Nights,
-  type Season,
 } from '../data/items';
 import { captureFlags } from '../store/capture';
 import { useStore, type Draft } from '../store';
@@ -37,12 +36,10 @@ export function SetupScreen() {
   }, []);
   const last = state.history[0];
 
-  // 초안이 없으면 오늘 계절과 지난 캠핑의 기간으로 시작
-  const draft: Draft = state.draft ?? {
-    name: '',
+  // 계절은 고르지 않고 오늘 날짜로 정한다. 기간은 지난 캠핑을 따라 시작한다.
+  const draft: Draft = {
+    ...(state.draft ?? { name: '', nights: last?.nights ?? 'one', force: [] }),
     season: defaultSeason(),
-    nights: last?.nights ?? 'one',
-    force: [],
   };
 
   const { deck } = useMemo(() => buildDeck(draft, draft.force), [draft.season, draft.nights, draft.force]);
@@ -115,17 +112,12 @@ export function SetupScreen() {
           </View>
 
           <View style={styles.field}>
-            <Label size={13} color={c.inkSoft}>계절</Label>
-            <Segmented<Season> label="계절" options={SEASONS} value={draft.season} onChange={(season) => set({ season })} />
-          </View>
-
-          <View style={styles.field}>
             <Label size={13} color={c.inkSoft}>기간</Label>
             <Segmented<Nights> label="기간" options={NIGHTS} value={draft.nights} onChange={(nights) => set({ nights })} />
           </View>
 
           <View style={styles.section}>
-            <Display size={17} weight="700">짐 카드 {deck.length}장</Display>
+            <Display size={17} weight="700">{SEASONS[draft.season]} 짐 카드 {deck.length}장</Display>
             <View style={styles.legend} accessibilityLabel={ZONES.map((z) => `${z.name} ${deck.filter((it) => it.zone === z.id).length}장`).join(', ')}>
               {ZONES.map((z) => {
                 const n = deck.filter((it) => it.zone === z.id).length;
